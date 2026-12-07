@@ -10,7 +10,7 @@ The first production built with it is **Agent Harness Anatomy**, a series on how
 
 ## Episode 1: What is an Agent Harness?
 
-A 100-second explainer covering what a model can't do on its own, *Model + Harness = Agent*, the six parts of a harness, what agents are used for, and the think → act → observe loop.
+A three-minute explainer, paced for narration, covering what a model can't do on its own, *Model + Harness = Agent*, the six parts of a harness, what agents are used for, and the think → act → observe loop.
 
 | | |
 | --- | --- |
@@ -24,6 +24,22 @@ The rendered MP4 is attached to the [latest release](../../releases/latest). To 
 npm install
 npm run render:ep1        # -> out/Ep1-WhatIsAHarness.mp4 (1080p, 30fps)
 ```
+
+## Adding your own voiceover
+
+Every scene's narration is written into its timeline (`T.say(...)`), and the drawing waits for the voice. That one source gives you:
+
+```bash
+npm run cues                         # voiceover/<episode>/SCRIPT.md, captions.srt, lines.txt
+npm run render:ep1:teleprompter      # the video with a read-along teleprompter overlay
+```
+
+1. **Record.** Read [`voiceover/Ep1-WhatIsAHarness/SCRIPT.md`](voiceover/Ep1-WhatIsAHarness/SCRIPT.md). The recommended way is one clip per scene (`01-title.wav`, `02-model-alone.wav`, …) at your own pace, with a short natural pause between lines. You can also record one continuous take (`full.wav`) while watching the teleprompter video.
+2. **Drop the files** into `public/voice/Ep1-WhatIsAHarness/`. They are detected automatically, and the video length adapts to them.
+3. **Align.** `npm run align` finds the pauses in each clip and pins every line's start to its drawing, writing `alignment.json`. Without it, each scene is stretched evenly to fit its clip.
+4. **Render.** `npm run render:ep1` produces the video with your voice.
+
+Recordings are git-ignored by default. `captions.srt` uses the script's timings; regenerate it after alignment if you want captions that match your delivery exactly.
 
 ## Quick start
 
@@ -71,7 +87,7 @@ Everything lives in [`src/sketch`](src/sketch) and is exported from `src/sketch/
 | Component | What it draws |
 | --- | --- |
 | `Canvas` | White paper with an optional dot grid; `panX` scrolls the grid |
-| `Lesson` / `LessonPlaylist` | Plays scenes in order, panning to fresh canvas between them |
+| `Lesson` / `LessonPlaylist` | Plays scenes in order, panning to fresh canvas between them; plays voice clips and retimes scenes to fit them; optional teleprompter overlay |
 | `HandText`, `HandTitle`, `Written` | Handwriting that writes itself on; `**accent**` markup, alignment, wrapping |
 | `SketchRect`, `SketchEllipse`, `SketchDiamond`, `SketchLine`, `SketchPolyline`, `SketchPath` | Rough.js shapes with draw-on, double strokes, and hachure/solid/zigzag fills |
 | `SketchArrow` | Straight or curved (`bend`) arrows, one or both heads |
@@ -83,7 +99,7 @@ Everything lives in [`src/sketch`](src/sketch) and is exported from `src/sketch/
 | `SketchIcon` | 19 hand-drawn icons: `person`, `robot`, `chip`, `terminal`, `file`, `folder`, `gear`, `lock`, `shield`, `globe`, `search`, `database`, `chat`, `plug`, `book`, `clock`, `bolt`, `scissors`, `sparkle` |
 | `RoughShape` | The primitive behind every shape: give it a Rough.js `build` function and it animates whatever you draw |
 
-Helpers: `timeline`, `writeTime`, `boxTime`, `codeWriteTime`, `measureText`, `useTime`, `useProgress`, `palette`, `pastelOf`.
+Helpers: `timeline` (with `say` / `sync` for narration), `findLessonVoice`, `lessonTiming`, `speakTime`, `writeTime`, `boxTime`, `codeWriteTime`, `measureText`, `useTime`, `useProgress`, `palette`, `pastelOf`.
 
 **Colours** follow Excalidraw's palette: `ink`, `red`, `green`, `blue`, `orange`, `violet`, `pink`, `teal`, `slate`, `dim`, `faint`, plus pastels for fills (`blueBg`, `yellowBg`, …). Any CSS colour also works.
 
@@ -98,7 +114,9 @@ src/
   showcase/                component tour (docs/showcase.png)
   Root.tsx                 composition registry
 public/fonts/              Excalifont, Virgil, Comic Shanns (see LICENSE.md there)
-scripts/                   batch render + stills
+scripts/                   render, stills, cue-sheet export, voice alignment
+voiceover/                 generated voiceover scripts + captions
+public/voice/              your recordings (git-ignored)
 ```
 
 ## Licenses

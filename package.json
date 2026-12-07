@@ -10,13 +10,17 @@
     "typecheck": "tsc --noEmit",
     "render": "node scripts/render-all.mjs",
     "render:ep1": "remotion render src/index.ts Ep1-WhatIsAHarness out/Ep1-WhatIsAHarness.mp4",
-    "stills": "node scripts/stills.mjs"
+    "stills": "node scripts/stills.mjs",
+    "cues": "tsx scripts/cues.tsx",
+    "render:ep1:teleprompter": "remotion render src/index.ts Ep1-WhatIsAHarness-Teleprompter out/Ep1-WhatIsAHarness-Teleprompter.mp4",
+    "align": "tsx scripts/align.tsx"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.548",
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "^4.0.548",
     "@remotion/google-fonts": "4.0.548",
+    "@remotion/media-utils": "^4.0.548",
     "@remotion/renderer": "^4.0.548",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -25,6 +29,7 @@
   },
   "devDependencies": {
     "@types/react": "19.1.8",
+    "tsx": "^4.19.2",
     "typescript": "5.8.3"
   }
 }

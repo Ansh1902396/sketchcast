@@ -7,3 +7,4 @@ export * from './Rough';
 export * from './SketchIcon';
 export * from './Composite';
 export * from './Lesson';
+export * from './voice';

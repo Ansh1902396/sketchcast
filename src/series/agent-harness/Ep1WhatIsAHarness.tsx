@@ -24,28 +24,50 @@ const NUM = '01';
 const TITLE = 'What is an Agent Harness?';
 const SUB = 'the machinery that turns a language model into an agent';
 
-const title: SceneDef = {
-  id: 'title',
-  dur: titleCardDur(NUM, TITLE, SUB),
-  Component: () => <TitleCard num={NUM} title={TITLE} subtitle={SUB} />,
-};
+const title: SceneDef = (() => {
+  const T = timeline(0.3);
+  T.say('What actually turns a language model into an agent?');
+  T.then(titleCardDur(NUM, TITLE, SUB) - 3.1);
+  T.sync();
+  T.say("The answer is the harness. Let's take one apart.");
+  return {
+    id: 'title',
+    dur: T.end(1.2),
+    narration: T.cues(),
+    Component: () => <TitleCard num={NUM} title={TITLE} subtitle={SUB} />,
+  };
+})();
 
 /* --- A model on its own ------------------------------------------------- */
 const modelAlone: SceneDef = (() => {
   const H = 'A model on its own';
   const T = timeline();
+  T.say("Let's start with a language model on its own.");
   const tHead = T.then(headingTime(H));
+  T.sync();
+  T.say('You give it some text, like: fix my failing test.');
   const tIn = T.then(0.6);
   const tInText = T.write('"Fix my failing test"', 26);
+  T.sync();
+  T.say('It predicts the most likely next words, and gives you text back.');
   const tBox = T.then(1.5);
   const tOut = T.then(0.6);
   const tOutText = T.write('"Sure! Try checking..."', 26);
-  T.wait(0.5);
+  T.sync();
+  T.say("That's all it does.");
+  T.sync(0.3);
   const misses = ["can't read your files", "can't run any code", "can't remember yesterday", "can't check its own work"];
-  const tMiss = misses.map((m) => T.write(m, 24, 0.25));
-  T.wait(0.4);
+  const spoken = ["It can't read your files.", "It can't run any code.", "It can't remember yesterday.", "And it can't check its own work."];
+  const tMiss = misses.map((m, i) => {
+    T.say(spoken[i]);
+    const at = T.write(m, 24, 0.25);
+    T.sync();
+    return at;
+  });
   const LAST = 'It can only **describe** what it would do.';
+  T.say('It can only describe what it would do. It never actually does it.');
   const tLast = T.write(LAST, 22);
+  T.sync();
   const Component: React.FC = () => (
     <>
       <Heading text={H} at={tHead} />
@@ -77,25 +99,36 @@ const modelAlone: SceneDef = (() => {
       <HandText text={LAST} x={960} y={880} align="center" size={52} accent="red" at={tLast} />
     </>
   );
-  return {id: 'model-alone', dur: T.end(3), Component};
+  return {id: 'model-alone', dur: T.end(1.5), narration: T.cues(), Component};
 })();
 
 /* --- Model + Harness = Agent ------------------------------------------- */
 const equation: SceneDef = (() => {
   const H = 'Add a harness, get an agent';
   const T = timeline();
+  T.say('So we wrap it in something.');
   const tHead = T.then(headingTime(H));
+  T.sync();
+  T.say('Take the model: the brain.');
   const tModel = T.then(1.4);
+  T.sync();
+  T.say('Add a harness: the body around it.');
   const tPlus = T.then(0.3);
   const tHarness = T.then(1.4);
+  T.sync();
+  T.say('And you get an agent: something that actually gets things done.');
   const tEq = T.then(0.3);
   const tAgent = T.then(1.6);
-  T.wait(0.5);
+  T.sync();
   const L1 = 'The harness is all the software **around** the model.';
   const L2 = 'It runs the loop, hands it tools, feeds it context, and keeps it safe.';
+  T.say('The harness is all the software around the model.');
   const t1 = T.write(L1);
+  T.sync();
+  T.say('It runs the loop, hands the model its tools, feeds it the right context, and keeps everything safe.');
   const t2 = T.write(L2, 24);
   const tMark = T.then(0.8);
+  T.sync();
   const Component: React.FC = () => (
     <>
       <Heading text={H} at={tHead} />
@@ -109,18 +142,18 @@ const equation: SceneDef = (() => {
       <SketchCircleMark cx={950} cy={440} w={520} h={270} at={tMark} color="red" width={3.5} />
     </>
   );
-  return {id: 'equation', dur: T.end(3), Component};
+  return {id: 'equation', dur: T.end(1.5), narration: T.cues(), Component};
 })();
 
 /* --- Anatomy map -------------------------------------------------------- */
-type Part = {label: string; sub: string; icon: IconName; side: 'L' | 'R'; row: number; color: string};
+type Part = {label: string; sub: string; icon: IconName; side: 'L' | 'R'; row: number; color: string; line: string};
 const PARTS: Part[] = [
-  {label: 'Interface', sub: 'CLI · IDE · API', icon: 'chat', side: 'L', row: 0, color: 'teal'},
-  {label: 'Agent loop', sub: 'think → act → observe', icon: 'gear', side: 'L', row: 1, color: 'violet'},
-  {label: 'Memory', sub: 'notes that persist', icon: 'book', side: 'L', row: 2, color: 'green'},
-  {label: 'Context', sub: 'what the model sees', icon: 'file', side: 'R', row: 0, color: 'blue'},
-  {label: 'Tools', sub: 'read · edit · run', icon: 'terminal', side: 'R', row: 1, color: 'orange'},
-  {label: 'Permissions', sub: 'allow · ask · deny', icon: 'shield', side: 'R', row: 2, color: 'red'},
+  {label: 'Interface', sub: 'CLI · IDE · API', icon: 'chat', side: 'L', row: 0, color: 'teal', line: 'An interface, where you talk to it: a terminal, an editor, or an API.'},
+  {label: 'Agent loop', sub: 'think → act → observe', icon: 'gear', side: 'L', row: 1, color: 'violet', line: 'The agent loop, which keeps cycling: think, act, observe.'},
+  {label: 'Memory', sub: 'notes that persist', icon: 'book', side: 'L', row: 2, color: 'green', line: 'Memory: notes and files that survive between sessions.'},
+  {label: 'Context', sub: 'what the model sees', icon: 'file', side: 'R', row: 0, color: 'blue', line: 'Context: everything the model gets to see on each call.'},
+  {label: 'Tools', sub: 'read · edit · run', icon: 'terminal', side: 'R', row: 1, color: 'orange', line: 'Tools, so it can read files, edit them, and run commands.'},
+  {label: 'Permissions', sub: 'allow · ask · deny', icon: 'shield', side: 'R', row: 2, color: 'red', line: 'And permissions, which decide what it can do on its own, and what needs your OK.'},
 ];
 
 const C: Point = [960, 590];
@@ -137,10 +170,21 @@ const toEllipse = (p: Point, gap = 14): Point => {
 const anatomy: SceneDef = (() => {
   const H = 'Anatomy of a harness';
   const T = timeline();
+  T.say("So what's inside a harness? Let's draw it.");
   const tHead = T.then(headingTime(H));
   const tBound = T.then(1.0);
+  T.sync();
+  T.say('In the middle sits the model.');
   const tModel = T.then(1.4);
-  const tParts = PARTS.map((p) => T.then(0.7 + writeTime(p.label, 24) + writeTime(p.sub, 30) * 0.6, 0.25));
+  T.sync();
+  T.say('Around it, six parts.');
+  T.sync();
+  const tParts = PARTS.map((p) => {
+    T.say(p.line);
+    const at = T.then(0.7 + writeTime(p.label, 24) + writeTime(p.sub, 30) * 0.6, 0.25);
+    T.sync();
+    return at;
+  });
   const Component: React.FC = () => (
     <>
       <Heading text={H} at={tHead} />
@@ -166,28 +210,38 @@ const anatomy: SceneDef = (() => {
       })}
     </>
   );
-  return {id: 'anatomy', dur: T.end(4), Component};
+  return {id: 'anatomy', dur: T.end(2), narration: T.cues(), Component};
 })();
 
 /* --- Use cases ---------------------------------------------------------- */
-const USES: {icon: IconName; label: string; sub: string; color: string}[] = [
-  {icon: 'terminal', label: 'Coding', sub: 'read the repo, edit code, run the tests', color: 'violet'},
-  {icon: 'search', label: 'Research', sub: 'search, read, cross-check, write it up', color: 'blue'},
-  {icon: 'gear', label: 'Ops', sub: 'triage alerts, run the playbook', color: 'green'},
-  {icon: 'chat', label: 'Support', sub: 'look up the order, issue the refund', color: 'pink'},
-  {icon: 'database', label: 'Data', sub: 'query, chart, explain the numbers', color: 'orange'},
+const USES: {icon: IconName; label: string; sub: string; color: string; line: string}[] = [
+  {icon: 'terminal', label: 'Coding', sub: 'read the repo, edit code, run the tests', color: 'violet', line: 'Coding: reading a repo, editing code, and running the tests.'},
+  {icon: 'search', label: 'Research', sub: 'search, read, cross-check, write it up', color: 'blue', line: 'Research: searching, reading, cross-checking, and writing it up.'},
+  {icon: 'gear', label: 'Ops', sub: 'triage alerts, run the playbook', color: 'green', line: 'Operations: triaging alerts and running the playbook.'},
+  {icon: 'chat', label: 'Support', sub: 'look up the order, issue the refund', color: 'pink', line: 'Support: looking up an order and issuing the refund.'},
+  {icon: 'database', label: 'Data', sub: 'query, chart, explain the numbers', color: 'orange', line: 'And data: querying, charting, and explaining the numbers.'},
 ];
 
 const useCases: SceneDef = (() => {
   const H = 'What are agents used for?';
   const T = timeline();
+  T.say('So what are agents actually used for?');
   const tHead = T.then(headingTime(H));
-  const tUse = USES.map((u) => T.then(0.9 + writeTime(u.label, 24) + writeTime(u.sub, 34), 0.1));
-  T.wait(0.4);
+  T.sync();
+  const tUse = USES.map((u) => {
+    T.say(u.line);
+    const at = T.then(0.9 + writeTime(u.label, 24) + writeTime(u.sub, 34), 0.1);
+    T.sync();
+    return at;
+  });
   const L1 = 'Same kind of model. **Different harness**, different product.';
   const L2 = 'the tools, prompts, permissions and interface make the difference';
+  T.say("Underneath, it's often the same kind of model.");
   const t1 = T.write(L1);
+  T.sync();
+  T.say('The tools, the prompts, the permissions and the interface: the harness is what makes each product different.');
   const t2 = T.write(L2, 30);
+  T.sync();
   const Component: React.FC = () => (
     <>
       <Heading text={H} at={tHead} />
@@ -206,20 +260,30 @@ const useCases: SceneDef = (() => {
       <HandText text={L2} x={960} y={850} align="center" size={38} color="slate" at={t2} speed={30} />
     </>
   );
-  return {id: 'use-cases', dur: T.end(3.5), Component};
+  return {id: 'use-cases', dur: T.end(1.5), narration: T.cues(), Component};
 })();
 
 /* --- Takeaway ----------------------------------------------------------- */
 const takeaway: SceneDef = (() => {
   const H = 'The one-line version';
   const T = timeline();
+  T.say('So, the one-line version.');
   const tHead = T.then(headingTime(H));
+  T.sync();
   const BIG = 'Model **thinks**.  Harness **acts**.';
+  T.say('The model thinks. The harness acts.');
   const tBig = T.write(BIG, 14, 0.4);
+  T.sync();
   const L = 'Wire them together in a loop and you get an **agent**.';
+  T.say('Wire them together in a loop, and you get an agent.');
   const tL = T.write(L);
+  T.sync();
+  T.say('Think. Act. Observe. And repeat.');
   const tLoop = T.then(3.2);
+  T.sync();
+  T.say("Next time, we'll zoom into that loop. See you there.");
   const tNext = T.then(1.2);
+  T.sync();
   const STEPS: {icon: IconName; label: string; color: string; x: number}[] = [
     {icon: 'chip', label: 'think', color: 'violet', x: 560},
     {icon: 'terminal', label: 'act', color: 'orange', x: 960},
@@ -242,7 +306,7 @@ const takeaway: SceneDef = (() => {
       <UpNext text="Ep 2 · The Agent Loop" at={tNext} />
     </>
   );
-  return {id: 'takeaway', dur: T.end(3.5, 0), Component, exit: false};
+  return {id: 'takeaway', dur: T.end(2.5, 0), narration: T.cues(), Component, exit: false};
 })();
 
 export const ep1: LessonDef = {

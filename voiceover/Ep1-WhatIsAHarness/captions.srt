@@ -1,0 +1,155 @@
+1
+00:00:00,300 --> 00:00:04,200
+What actually turns a language model into an agent?
+
+2
+00:00:04,950 --> 00:00:09,150
+The answer is the harness. Let's take one apart.
+
+3
+00:00:11,700 --> 00:00:15,600
+Let's start with a language model on its own.
+
+4
+00:00:15,850 --> 00:00:20,450
+You give it some text, like: fix my failing test.
+
+5
+00:00:20,700 --> 00:00:25,950
+It predicts the most likely next words, and gives you text back.
+
+6
+00:00:26,200 --> 00:00:28,100
+That's all it does.
+
+7
+00:00:28,400 --> 00:00:30,700
+It can't read your files.
+
+8
+00:00:30,950 --> 00:00:33,250
+It can't run any code.
+
+9
+00:00:33,500 --> 00:00:35,400
+It can't remember yesterday.
+
+10
+00:00:35,650 --> 00:00:38,750
+And it can't check its own work.
+
+11
+00:00:39,000 --> 00:00:44,800
+It can only describe what it would do. It never actually does it.
+
+12
+00:00:47,800 --> 00:00:50,500
+So we wrap it in something.
+
+13
+00:00:50,750 --> 00:00:53,200
+Take the model: the brain.
+
+14
+00:00:53,450 --> 00:00:56,700
+Add a harness: the body around it.
+
+15
+00:00:56,950 --> 00:01:01,800
+And you get an agent: something that actually gets things done.
+
+16
+00:01:02,050 --> 00:01:05,950
+The harness is all the software around the model.
+
+17
+00:01:06,200 --> 00:01:14,150
+It runs the loop, hands the model its tools, feeds it the right context, and keeps everything safe.
+
+18
+00:01:17,100 --> 00:01:20,900
+So what's inside a harness? Let's draw it.
+
+19
+00:01:21,150 --> 00:01:23,850
+In the middle sits the model.
+
+20
+00:01:24,100 --> 00:01:26,150
+Around it, six parts.
+
+21
+00:01:26,400 --> 00:01:32,900
+An interface, where you talk to it: a terminal, an editor, or an API.
+
+22
+00:01:33,150 --> 00:01:37,650
+The agent loop, which keeps cycling: think, act, observe.
+
+23
+00:01:37,900 --> 00:01:41,550
+Memory: notes and files that survive between sessions.
+
+24
+00:01:41,800 --> 00:01:46,250
+Context: everything the model gets to see on each call.
+
+25
+00:01:46,500 --> 00:01:51,650
+Tools, so it can read files, edit them, and run commands.
+
+26
+00:01:51,900 --> 00:01:58,900
+And permissions, which decide what it can do on its own, and what needs your OK.
+
+27
+00:02:02,400 --> 00:02:05,500
+So what are agents actually used for?
+
+28
+00:02:05,750 --> 00:02:10,500
+Coding: reading a repo, editing code, and running the tests.
+
+29
+00:02:10,750 --> 00:02:14,850
+Research: searching, reading, cross-checking, and writing it up.
+
+30
+00:02:15,100 --> 00:02:18,350
+Operations: triaging alerts and running the playbook.
+
+31
+00:02:18,600 --> 00:02:22,650
+Support: looking up an order and issuing the refund.
+
+32
+00:02:22,900 --> 00:02:26,850
+And data: querying, charting, and explaining the numbers.
+
+33
+00:02:27,100 --> 00:02:30,750
+Underneath, it's often the same kind of model.
+
+34
+00:02:31,000 --> 00:02:38,550
+The tools, the prompts, the permissions and the interface: the harness is what makes each product different.
+
+35
+00:02:41,500 --> 00:02:43,550
+So, the one-line version.
+
+36
+00:02:43,800 --> 00:02:46,800
+The model thinks. The harness acts.
+
+37
+00:02:47,050 --> 00:02:51,900
+Wire them together in a loop, and you get an agent.
+
+38
+00:02:52,150 --> 00:02:55,350
+Think. Act. Observe. And repeat.
+
+39
+00:02:55,600 --> 00:03:00,350
+Next time, we'll zoom into that loop. See you there.

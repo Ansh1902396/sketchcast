@@ -2,3 +2,6 @@ node_modules
 out
 .DS_Store
 *.log
+
+# personal voice recordings (see public/voice/README.md)
+public/voice/*/

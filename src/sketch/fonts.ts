@@ -10,9 +10,12 @@ const load = (family: string, file: string) =>
     console.error(`Could not load font ${family}`, e);
   });
 
-load('Excalifont', 'Excalifont-Regular.woff2');
-load('Virgil', 'Virgil-Regular.woff2');
-load('Comic Shanns', 'ComicShanns-Regular.woff2');
+// Only in the browser: scripts (e.g. the cue-sheet exporter) import the library in Node.
+if (typeof document !== 'undefined') {
+  load('Excalifont', 'Excalifont-Regular.woff2');
+  load('Virgil', 'Virgil-Regular.woff2');
+  load('Comic Shanns', 'ComicShanns-Regular.woff2');
+}
 
 /** Font families used by the components. */
 export const fonts = {

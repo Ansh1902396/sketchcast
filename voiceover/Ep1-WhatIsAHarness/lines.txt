@@ -1,0 +1,50 @@
+[01-title]
+What actually turns a language model into an agent?
+The answer is the harness. Let's take one apart.
+
+[02-model-alone]
+Let's start with a language model on its own.
+You give it some text, like: fix my failing test.
+It predicts the most likely next words, and gives you text back.
+That's all it does.
+It can't read your files.
+It can't run any code.
+It can't remember yesterday.
+And it can't check its own work.
+It can only describe what it would do. It never actually does it.
+
+[03-equation]
+So we wrap it in something.
+Take the model: the brain.
+Add a harness: the body around it.
+And you get an agent: something that actually gets things done.
+The harness is all the software around the model.
+It runs the loop, hands the model its tools, feeds it the right context, and keeps everything safe.
+
+[04-anatomy]
+So what's inside a harness? Let's draw it.
+In the middle sits the model.
+Around it, six parts.
+An interface, where you talk to it: a terminal, an editor, or an API.
+The agent loop, which keeps cycling: think, act, observe.
+Memory: notes and files that survive between sessions.
+Context: everything the model gets to see on each call.
+Tools, so it can read files, edit them, and run commands.
+And permissions, which decide what it can do on its own, and what needs your OK.
+
+[05-use-cases]
+So what are agents actually used for?
+Coding: reading a repo, editing code, and running the tests.
+Research: searching, reading, cross-checking, and writing it up.
+Operations: triaging alerts and running the playbook.
+Support: looking up an order and issuing the refund.
+And data: querying, charting, and explaining the numbers.
+Underneath, it's often the same kind of model.
+The tools, the prompts, the permissions and the interface: the harness is what makes each product different.
+
+[06-takeaway]
+So, the one-line version.
+The model thinks. The harness acts.
+Wire them together in a loop, and you get an agent.
+Think. Act. Observe. And repeat.
+Next time, we'll zoom into that loop. See you there.
